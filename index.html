@@ -2610,10 +2610,17 @@
         });
 
         // Click en toda la tarjeta → ir a movimientos filtrados por esa cuenta
+        // Click en toda la tarjeta → ir a movimientos filtrados
         card.addEventListener('click', () => {
           state.filtros.cuenta = cuenta.slug;
           $('#filtro-cuenta').value = cuenta.slug;
           navegarA('movimientos');
+        });
+        
+        // Click solo en el botón → abrir modal de registro
+        card.querySelector('.bm-cuenta-action').addEventListener('click', (e) => {
+          e.stopPropagation(); // Evita que se dispare el click de la tarjeta
+          abrirModalRegistro({ cuenta: cuenta.slug });
         });
       });
 
