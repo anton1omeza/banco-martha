@@ -2607,8 +2607,11 @@
           setTimeout(() => card.classList.add('visible'), idx * 120);
         });
 
-        card.querySelector('.bm-cuenta-action').addEventListener('click', () => {
-          abrirModalRegistro({ cuenta: cuenta.slug });
+        // Click en toda la tarjeta → ir a movimientos filtrados por esa cuenta
+        card.addEventListener('click', () => {
+          state.filtros.cuenta = cuenta.slug;
+          $('#filtro-cuenta').value = cuenta.slug;
+          navegarA('movimientos');
         });
       });
 
