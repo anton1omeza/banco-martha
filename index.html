@@ -55,6 +55,14 @@
       --bm-texto-claro: #9a9a9a;
       --bm-linea: #e5e0d3;
 
+      /* Dorados premium para tarjeta Casa */
+      --bm-dorado-premium-1: #7a5f22;
+      --bm-dorado-premium-2: #b8934a;
+      --bm-dorado-premium-3: #e6c878;
+      --bm-dorado-premium-4: #f5e0a0;
+      --bm-dorado-premium-5: #c9a961;
+      --bm-dorado-texto-oscuro: #2d2109;
+
       /* Semánticos */
       --bm-exito: #2d7a5f;
       --bm-exito-claro: #e6f4ee;
@@ -71,7 +79,7 @@
       --bm-sombra-sm: 0 2px 8px rgba(15, 61, 46, 0.06);
       --bm-sombra-md: 0 8px 24px rgba(15, 61, 46, 0.10);
       --bm-sombra-lg: 0 16px 48px rgba(15, 61, 46, 0.14);
-      --bm-sombra-dorada: 0 8px 24px rgba(201, 169, 97, 0.28);
+      --bm-sombra-dorada: 0 12px 32px rgba(184, 147, 74, 0.35);
 
       /* Tipografía */
       --bm-font-serif: 'Playfair Display', Georgia, serif;
@@ -103,8 +111,10 @@
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      padding-bottom: 96px; /* espacio para bottom nav */
+      padding-bottom: 96px;
     }
+
+    body.sin-nav { padding-bottom: 0; }
 
     h1, h2, h3, h4, .bm-serif {
       font-family: var(--bm-font-serif);
@@ -120,11 +130,199 @@
     a { color: var(--bm-verde-700); text-decoration: none; }
     a:hover { color: var(--bm-dorado-600); }
 
-    /* Scrollbar elegante */
     ::-webkit-scrollbar { width: 10px; height: 10px; }
     ::-webkit-scrollbar-track { background: var(--bm-crema-100); }
     ::-webkit-scrollbar-thumb { background: var(--bm-crema-300); border-radius: 10px; }
     ::-webkit-scrollbar-thumb:hover { background: var(--bm-dorado-500); }
+
+    /* ============================================
+       PANTALLA DE LOGIN
+       ============================================ */
+    .bm-login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(ellipse at top, rgba(201, 169, 97, 0.15), transparent 60%),
+        radial-gradient(ellipse at bottom, rgba(15, 61, 46, 0.08), transparent 60%),
+        var(--bm-crema-100);
+    }
+
+    .bm-login-card {
+      background: var(--bm-blanco);
+      border-radius: var(--bm-radio-lg);
+      box-shadow: var(--bm-sombra-lg);
+      padding: 40px 32px;
+      max-width: 440px;
+      width: 100%;
+      border: 1px solid var(--bm-linea);
+      position: relative;
+      overflow: hidden;
+      animation: bm-fadeInUp 500ms ease both;
+    }
+
+    .bm-login-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--bm-verde-800), var(--bm-dorado-500), var(--bm-verde-800));
+    }
+
+    .bm-login-logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      background: linear-gradient(135deg, var(--bm-dorado-300), var(--bm-dorado-600));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(201, 169, 97, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      overflow: hidden;
+    }
+
+    .bm-login-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .bm-login-logo-fallback {
+      font-family: var(--bm-font-serif);
+      font-weight: 800;
+      font-size: 36px;
+      color: var(--bm-verde-900);
+      letter-spacing: -0.02em;
+    }
+
+    .bm-login-titulo {
+      text-align: center;
+      margin: 0 0 6px;
+      font-size: 28px;
+    }
+
+    .bm-login-subtitulo {
+      text-align: center;
+      color: var(--bm-texto-suave);
+      margin: 0 0 28px;
+      font-size: 15px;
+    }
+
+    .bm-login-form-grupo {
+      margin-bottom: 18px;
+    }
+
+    .bm-login-form-grupo label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--bm-texto-suave);
+      margin-bottom: 8px;
+    }
+
+    .bm-login-input-wrap {
+      position: relative;
+    }
+
+    .bm-login-input-wrap input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1.5px solid var(--bm-linea);
+      border-radius: var(--bm-radio-md);
+      background: var(--bm-crema-100);
+      font-size: 17px;
+      color: var(--bm-texto);
+      font-family: var(--bm-font-sans);
+      transition: border-color var(--bm-trans), box-shadow var(--bm-trans), background var(--bm-trans);
+      min-height: 52px;
+    }
+
+    .bm-login-input-wrap input:focus {
+      outline: none;
+      border-color: var(--bm-dorado-500);
+      box-shadow: 0 0 0 3px rgba(201, 169, 97, 0.2);
+      background: var(--bm-blanco);
+    }
+
+    .bm-login-input-wrap input.error {
+      border-color: var(--bm-error);
+      background: var(--bm-error-claro);
+    }
+
+    .bm-login-input-wrap .bm-toggle-pass {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--bm-texto-suave);
+      cursor: pointer;
+      padding: 8px;
+      font-size: 18px;
+      border-radius: 50%;
+      transition: color var(--bm-trans), background var(--bm-trans);
+    }
+
+    .bm-login-input-wrap .bm-toggle-pass:hover {
+      color: var(--bm-verde-700);
+      background: var(--bm-crema-100);
+    }
+
+    .bm-login-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--bm-verde-800), var(--bm-verde-700));
+      color: var(--bm-crema-100);
+      border: none;
+      padding: 16px 20px;
+      border-radius: var(--bm-radio-md);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--bm-trans);
+      min-height: 58px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: var(--bm-sombra-md);
+      margin-top: 8px;
+    }
+
+    .bm-login-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: var(--bm-sombra-lg);
+    }
+
+    .bm-login-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .bm-login-error {
+      background: var(--bm-error-claro);
+      border-left: 4px solid var(--bm-error);
+      color: var(--bm-error);
+      padding: 12px 16px;
+      border-radius: var(--bm-radio-sm);
+      margin-bottom: 18px;
+      font-size: 15px;
+      display: none;
+    }
+
+    .bm-login-error.visible { display: block; animation: bm-fadeIn 300ms ease both; }
+
+    .bm-login-footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--bm-texto-claro);
+    }
 
     /* ============================================
        HEADER PERMANENTE
@@ -171,7 +369,6 @@
       justify-content: center;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.3);
       flex-shrink: 0;
-      position: relative;
     }
 
     .bm-logo img {
@@ -187,7 +384,6 @@
       font-size: 22px;
       color: var(--bm-verde-900);
       letter-spacing: -0.02em;
-      line-height: 1;
     }
 
     .bm-brand-text {
@@ -201,7 +397,6 @@
       font-weight: 700;
       font-size: 20px;
       color: var(--bm-crema-100);
-      letter-spacing: 0.01em;
     }
 
     .bm-brand-tagline {
@@ -213,10 +408,10 @@
       margin-top: 2px;
     }
 
-    /* Nav del header (desktop) */
     .bm-header-nav {
       display: none;
       gap: 6px;
+      align-items: center;
     }
 
     .bm-header-nav a {
@@ -239,6 +434,28 @@
     .bm-header-nav a.active {
       background: rgba(201, 169, 97, 0.2);
       color: var(--bm-dorado-300);
+    }
+
+    .bm-btn-logout {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(245, 241, 232, 0.2);
+      color: var(--bm-crema-100);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--bm-trans);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 8px;
+    }
+
+    .bm-btn-logout:hover {
+      background: rgba(184, 66, 51, 0.18);
+      border-color: rgba(184, 66, 51, 0.4);
+      color: #ffb4a8;
     }
 
     @media (min-width: 768px) {
@@ -279,6 +496,7 @@
       border-radius: var(--bm-radio-md);
       transition: color var(--bm-trans), background var(--bm-trans);
       min-height: 56px;
+      text-decoration: none;
     }
 
     .bm-bottom-nav a i { font-size: 22px; }
@@ -320,12 +538,7 @@
     }
 
     .bm-seccion-titulo h2 { margin: 0; }
-
-    .bm-seccion-subtitulo {
-      color: var(--bm-texto-suave);
-      font-size: 16px;
-      margin: 0;
-    }
+    .bm-seccion-subtitulo { color: var(--bm-texto-suave); font-size: 16px; margin: 0; }
 
     /* ============================================
        TARJETAS DE CUENTA
@@ -368,15 +581,74 @@
       box-shadow: var(--bm-sombra-lg);
     }
 
+    /* NUEVA APARIENCIA DORADA PARA TARJETA CASA */
     .bm-cuenta-card.casa {
-      background: linear-gradient(135deg, #0f3d2e 0%, #1a5c47 70%, #247a5f 100%);
+      background:
+        linear-gradient(135deg,
+          #8b6f2c 0%,
+          #b8934a 18%,
+          #e6c878 38%,
+          #f5e0a0 50%,
+          #e6c878 62%,
+          #c9a961 82%,
+          #8b6f2c 100%);
+      color: var(--bm-dorado-texto-oscuro);
+      box-shadow: var(--bm-sombra-dorada);
     }
 
+    .bm-cuenta-card.casa::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -30%;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(255, 245, 215, 0.55) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .bm-cuenta-card.casa::after {
+      content: '';
+      position: absolute;
+      bottom: -40%;
+      left: -20%;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(122, 95, 34, 0.25) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .bm-cuenta-card.casa .bm-cuenta-nombre { color: var(--bm-dorado-texto-oscuro); }
+    .bm-cuenta-card.casa .bm-cuenta-saldo { color: var(--bm-dorado-texto-oscuro); }
+    .bm-cuenta-card.casa .bm-cuenta-saldo-label { color: rgba(45, 33, 9, 0.75); }
+    .bm-cuenta-card.casa .bm-cuenta-stat-label { color: rgba(45, 33, 9, 0.7); }
+    .bm-cuenta-card.casa .bm-cuenta-stat-valor { color: var(--bm-dorado-texto-oscuro); }
+    .bm-cuenta-card.casa .bm-cuenta-stats { border-top-color: rgba(45, 33, 9, 0.2); }
+    .bm-cuenta-card.casa .bm-cuenta-icono {
+      background: rgba(45, 33, 9, 0.15);
+      border-color: rgba(45, 33, 9, 0.35);
+      color: var(--bm-dorado-texto-oscuro);
+    }
+    .bm-cuenta-card.casa .bm-cuenta-stat.ingresos .bm-cuenta-stat-valor { color: #1f5d3f; font-weight: 700; }
+    .bm-cuenta-card.casa .bm-cuenta-stat.gastos .bm-cuenta-stat-valor { color: #7a2a26; font-weight: 700; }
+
+    .bm-cuenta-card.casa .bm-cuenta-action {
+      background: rgba(45, 33, 9, 0.12);
+      border-color: rgba(45, 33, 9, 0.35);
+      color: var(--bm-dorado-texto-oscuro);
+    }
+
+    .bm-cuenta-card.casa .bm-cuenta-action:hover {
+      background: rgba(45, 33, 9, 0.22);
+      color: var(--bm-dorado-texto-oscuro);
+    }
+
+    /* Tarjeta Personal mantiene estilo oscuro */
     .bm-cuenta-card.personal {
       background: linear-gradient(135deg, #2a2a2a 0%, #3d3d3d 70%, #555555 100%);
     }
 
-    .bm-cuenta-card::before {
+    .bm-cuenta-card.personal::before {
       content: '';
       position: absolute;
       top: -50%;
@@ -387,7 +659,7 @@
       pointer-events: none;
     }
 
-    .bm-cuenta-card::after {
+    .bm-cuenta-card.personal::after {
       content: '';
       position: absolute;
       bottom: -40%;
@@ -452,6 +724,7 @@
     }
 
     .bm-cuenta-saldo.negativo { color: #ffb4a8; }
+    .bm-cuenta-card.casa .bm-cuenta-saldo.negativo { color: #7a2a26; }
 
     .bm-cuenta-stats {
       display: grid;
@@ -464,11 +737,7 @@
       border-top: 1px solid rgba(245, 241, 232, 0.15);
     }
 
-    .bm-cuenta-stat {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
+    .bm-cuenta-stat { display: flex; flex-direction: column; gap: 2px; }
 
     .bm-cuenta-stat-label {
       font-size: 12px;
@@ -515,9 +784,7 @@
       transform: translateY(-1px);
     }
 
-    /* ============================================
-       SKELETONS
-       ============================================ */
+    /* SKELETONS */
     .bm-skeleton {
       position: relative;
       background: rgba(245, 241, 232, 0.2);
@@ -544,8 +811,7 @@
     .bm-skel-saldo { width: 180px; height: 40px; }
     .bm-skel-stat { width: 100%; height: 32px; }
     .bm-skel-boton { width: 100%; height: 52px; border-radius: var(--bm-radio-md); }
-
-    /* ============================================
+        /* ============================================
        BOTONES DE ACCIÓN RÁPIDA
        ============================================ */
     .bm-acciones-rapidas {
@@ -655,54 +921,6 @@
     }
 
     /* ============================================
-       ANIMACIONES
-       ============================================ */
-    @keyframes bm-fadeIn {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes bm-fadeInUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes bm-scaleIn {
-      from { opacity: 0; transform: scale(0.96); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    @keyframes bm-spin {
-      to { transform: rotate(360deg); }
-    }
-
-    .bm-anim-fade-in { animation: bm-fadeIn 500ms ease both; }
-
-    /* Respeta preferencia de movimiento reducido */
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-      .bm-cuenta-card { opacity: 1; transform: none; }
-    }
-
-    /* ============================================
-       UTILIDADES
-       ============================================ */
-    .bm-text-dorado { color: var(--bm-dorado-600); }
-    .bm-text-verde { color: var(--bm-verde-800); }
-    .bm-text-suave { color: var(--bm-texto-suave); }
-    .bm-text-ingreso { color: var(--bm-ingreso); font-weight: 600; }
-    .bm-text-gasto { color: var(--bm-gasto); font-weight: 600; }
-
-    .bm-divider {
-      height: 1px;
-      background: var(--bm-linea);
-      margin: 24px 0;
-    }
-    /* ============================================
        SECCIÓN MOVIMIENTOS / HISTORIAL
        ============================================ */
     .bm-filtros {
@@ -797,7 +1015,7 @@
     .bm-resumen-item.ingresos .bm-resumen-item-valor { color: var(--bm-ingreso); }
     .bm-resumen-item.gastos .bm-resumen-item-valor { color: var(--bm-gasto); }
 
-    /* Lista de movimientos (móvil: cards) */
+    /* Lista de movimientos */
     .bm-movimientos-lista {
       display: flex;
       flex-direction: column;
@@ -878,7 +1096,7 @@
     .bm-movimiento.ingreso .bm-movimiento-monto { color: var(--bm-ingreso); }
     .bm-movimiento.gasto .bm-movimiento-monto { color: var(--bm-gasto); }
 
-    /* Tabla de movimientos (desktop) */
+    /* Tabla desktop */
     .bm-movimientos-tabla-wrap {
       display: none;
       background: var(--bm-blanco);
@@ -920,10 +1138,7 @@
       vertical-align: middle;
     }
 
-    .bm-movimientos-tabla tbody tr {
-      transition: background var(--bm-trans);
-    }
-
+    .bm-movimientos-tabla tbody tr { transition: background var(--bm-trans); }
     .bm-movimientos-tabla tbody tr:hover { background: var(--bm-crema-100); }
     .bm-movimientos-tabla tbody tr:last-child td { border-bottom: none; }
 
@@ -1186,6 +1401,48 @@
       border-color: var(--bm-gasto);
     }
 
+    /* Selector de categorías (3 botones) */
+    .bm-selector-categorias {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .bm-cat-opcion {
+      background: var(--bm-crema-100);
+      border: 1.5px solid var(--bm-linea);
+      border-radius: var(--bm-radio-md);
+      padding: 14px 8px;
+      cursor: pointer;
+      text-align: center;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--bm-texto-suave);
+      transition: all var(--bm-trans);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      min-height: 72px;
+      justify-content: center;
+    }
+
+    .bm-cat-opcion i { font-size: 20px; color: var(--bm-dorado-500); }
+
+    .bm-cat-opcion:hover {
+      border-color: var(--bm-dorado-400);
+      color: var(--bm-texto);
+    }
+
+    .bm-cat-opcion.activa {
+      background: linear-gradient(135deg, var(--bm-dorado-500), var(--bm-dorado-600));
+      border-color: var(--bm-dorado-600);
+      color: var(--bm-blanco);
+      box-shadow: var(--bm-sombra-sm);
+    }
+
+    .bm-cat-opcion.activa i { color: var(--bm-blanco); }
+
     /* Autocomplete */
     .bm-autocomplete-wrap { position: relative; }
 
@@ -1270,7 +1527,25 @@
       cursor: not-allowed;
     }
 
+    /* ============================================
+       ANIMACIONES Y SPINNERS
+       ============================================ */
+    @keyframes bm-fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bm-fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bm-spin {
+      to { transform: rotate(360deg); }
+    }
+
     .bm-spinner {
+      display: inline-block;
       width: 20px;
       height: 20px;
       border: 2.5px solid rgba(245, 241, 232, 0.3);
@@ -1283,6 +1558,15 @@
     .bm-spinner-oscuro {
       border-color: rgba(15, 61, 46, 0.2);
       border-top-color: var(--bm-verde-800);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .bm-cuenta-card { opacity: 1; transform: none; }
     }
 
     /* ============================================
@@ -1327,11 +1611,7 @@
     .bm-toast.error { border-left-color: var(--bm-error); }
     .bm-toast.aviso { border-left-color: var(--bm-aviso); }
 
-    .bm-toast i {
-      font-size: 22px;
-      flex-shrink: 0;
-    }
-
+    .bm-toast i { font-size: 22px; flex-shrink: 0; }
     .bm-toast.exito i { color: var(--bm-exito); }
     .bm-toast.error i { color: var(--bm-error); }
     .bm-toast.aviso i { color: var(--bm-aviso); }
@@ -1339,9 +1619,7 @@
     .bm-toast-texto { flex: 1; }
     .bm-toast-titulo { font-weight: 700; margin-bottom: 2px; }
 
-    /* ============================================
-       LOADER GLOBAL
-       ============================================ */
+    /* LOADER GLOBAL */
     .bm-loader-overlay {
       position: fixed;
       inset: 0;
@@ -1369,6 +1647,8 @@
     .bm-loader-card .bm-spinner {
       width: 36px;
       height: 36px;
+      border-color: rgba(15, 61, 46, 0.2);
+      border-top-color: var(--bm-verde-800);
     }
 
     .bm-loader-card span {
@@ -1376,377 +1656,417 @@
       color: var(--bm-texto-suave);
       font-weight: 500;
     }
+
+    /* UTILIDADES */
+    .bm-text-dorado { color: var(--bm-dorado-600); }
+    .bm-text-verde { color: var(--bm-verde-800); }
+    .bm-text-suave { color: var(--bm-texto-suave); }
+    .bm-text-ingreso { color: var(--bm-ingreso); font-weight: 600; }
+    .bm-text-gasto { color: var(--bm-gasto); font-weight: 600; }
+    .bm-divider { height: 1px; background: var(--bm-linea); margin: 24px 0; }
+    .bm-oculto { display: none !important; }
   </style>
 </head>
 
 <body>
 
   <!-- ============================================
-       HEADER PERMANENTE
+       PANTALLA DE LOGIN (se muestra si no hay sesión)
        ============================================ -->
-  <header class="bm-header">
-    <div class="bm-header-inner">
-      <a href="#" class="bm-brand" aria-label="Banco Martha — Inicio">
-        <div class="bm-logo" id="bm-logo">
-          <!-- Se reemplazará por la imagen real cuando exista -->
-          <span class="bm-logo-fallback" aria-hidden="true">BM</span>
-        </div>
-        <div class="bm-brand-text">
-          <span class="bm-brand-name">Banco Martha</span>
-          <span class="bm-brand-tagline">Finanzas personales</span>
-        </div>
-      </a>
-
-      <nav class="bm-header-nav" aria-label="Navegación principal">
-        <a href="#inicio" data-seccion="inicio" class="active">
-          <i class="bi bi-house-door"></i> Inicio
-        </a>
-        <a href="#movimientos" data-seccion="movimientos">
-          <i class="bi bi-list-ul"></i> Movimientos
-        </a>
-        <a href="estadodecuenta.html">
-          <i class="bi bi-file-earmark-bar-graph"></i> Estado de cuenta
-        </a>
-      </nav>
-    </div>
-  </header>
-
-  <!-- ============================================
-       CONTENIDO PRINCIPAL
-       ============================================ -->
-  <main class="bm-main">
-
-    <!-- SECCIÓN: INICIO / DASHBOARD -->
-    <section id="seccion-inicio" class="bm-seccion activa" aria-labelledby="titulo-inicio">
-      <div class="bm-seccion-titulo">
-        <div>
-          <h2 id="titulo-inicio">Tus cuentas</h2>
-          <p class="bm-seccion-subtitulo" id="resumen-periodo">Resumen del mes actual</p>
-        </div>
+  <div id="pantalla-login" class="bm-login-screen">
+    <div class="bm-login-card">
+      <div class="bm-login-logo" id="login-logo">
+        <span class="bm-login-logo-fallback" aria-hidden="true">BM</span>
       </div>
+      <h1 class="bm-login-titulo">Bienvenida a Banco Martha</h1>
+      <p class="bm-login-subtitulo">Inicia sesión para continuar</p>
 
-      <!-- Tarjetas de cuentas -->
-      <div class="bm-cuentas-grid" id="cuentas-grid">
-        <!-- Se rellenan dinámicamente (o con skeletons al cargar) -->
-      </div>
+      <div class="bm-login-error" id="login-error" role="alert"></div>
 
-      <!-- Botones de acción rápida -->
-      <div class="bm-acciones-rapidas">
-        <button type="button" class="bm-btn-accion bm-btn-ingreso" id="btn-ingreso-global" aria-label="Registrar un ingreso">
-          <i class="bi bi-plus-circle"></i>
-          <span class="bm-btn-accion-label">Ingreso</span>
-        </button>
-        <button type="button" class="bm-btn-accion bm-btn-gasto" id="btn-gasto-global" aria-label="Registrar un gasto">
-          <i class="bi bi-dash-circle"></i>
-          <span class="bm-btn-accion-label">Gasto</span>
-        </button>
-      </div>
-
-      <!-- Mensaje de error del dashboard (si falla la carga) -->
-      <div id="dashboard-error" class="bm-error-box" style="display:none;">
-        <i class="bi bi-wifi-off"></i>
-        <h3>No pudimos conectar</h3>
-        <p>Revisa tu conexión a internet e inténtalo nuevamente.</p>
-        <button type="button" class="bm-btn-reintentar" id="btn-reintentar-dashboard">
-          <i class="bi bi-arrow-clockwise"></i> Reintentar
-        </button>
-      </div>
-    </section>
-
-    <!-- SECCIÓN: MOVIMIENTOS / HISTORIAL -->
-    <section id="seccion-movimientos" class="bm-seccion" aria-labelledby="titulo-movimientos">
-      <div class="bm-seccion-titulo">
-        <div>
-          <h2 id="titulo-movimientos">Movimientos</h2>
-          <p class="bm-seccion-subtitulo">Historial completo de ingresos y gastos</p>
-        </div>
-      </div>
-
-      <!-- Filtros -->
-      <div class="bm-filtros">
-        <div class="bm-filtros-grid">
-          <div class="bm-filtro-campo">
-            <label for="filtro-cuenta">Cuenta</label>
-            <select id="filtro-cuenta">
-              <option value="todas">Todas las cuentas</option>
-              <option value="casa">Casa</option>
-              <option value="personal">Personal</option>
-            </select>
-          </div>
-          <div class="bm-filtro-campo">
-            <label for="filtro-tipo">Tipo</label>
-            <select id="filtro-tipo">
-              <option value="todos">Todos</option>
-              <option value="ingreso">Ingresos</option>
-              <option value="gasto">Gastos</option>
-            </select>
-          </div>
-          <div class="bm-filtro-campo">
-            <label for="filtro-categoria">Categoría</label>
-            <select id="filtro-categoria">
-              <option value="todas">Todas</option>
-              <option value="servicios">Servicios</option>
-              <option value="alimentacion">Alimentación</option>
-              <option value="otros">Otros</option>
-            </select>
-          </div>
-          <div class="bm-filtro-campo">
-            <label for="filtro-periodo">Periodo</label>
-            <select id="filtro-periodo">
-              <option value="mes">Este mes</option>
-              <option value="anterior">Mes anterior</option>
-              <option value="3meses">Últimos 3 meses</option>
-              <option value="6meses">Últimos 6 meses</option>
-              <option value="anio">Este año</option>
-              <option value="todo">Todo</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <!-- Resumen del periodo filtrado -->
-      <div class="bm-resumen-mes" id="resumen-movimientos">
-        <div class="bm-resumen-item ingresos">
-          <div class="bm-resumen-item-label"><i class="bi bi-arrow-down-left"></i> Ingresos</div>
-          <div class="bm-resumen-item-valor" id="resumen-ingresos">$0.00</div>
-        </div>
-        <div class="bm-resumen-item gastos">
-          <div class="bm-resumen-item-label"><i class="bi bi-arrow-up-right"></i> Gastos</div>
-          <div class="bm-resumen-item-valor" id="resumen-gastos">$0.00</div>
-        </div>
-        <div class="bm-resumen-item">
-          <div class="bm-resumen-item-label"><i class="bi bi-wallet2"></i> Balance</div>
-          <div class="bm-resumen-item-valor" id="resumen-balance">$0.00</div>
-        </div>
-      </div>
-
-      <!-- Lista de movimientos (móvil) -->
-      <div class="bm-movimientos-lista" id="movimientos-lista"></div>
-
-      <!-- Tabla de movimientos (desktop) -->
-      <div class="bm-movimientos-tabla-wrap">
-        <table class="bm-movimientos-tabla">
-          <thead>
-            <tr>
-              <th>Fecha</th>
-              <th>Cuenta</th>
-              <th>Tipo</th>
-              <th>Categoría</th>
-              <th>Subcategoría</th>
-              <th>Descripción</th>
-              <th style="text-align:right;">Monto</th>
-            </tr>
-          </thead>
-          <tbody id="movimientos-tabla-body"></tbody>
-        </table>
-      </div>
-
-      <!-- Estado vacío -->
-      <div id="movimientos-vacio" class="bm-vacio" style="display:none;">
-        <i class="bi bi-inbox"></i>
-        <h3>Sin movimientos</h3>
-        <p>Aún no hay movimientos que coincidan con los filtros seleccionados.</p>
-      </div>
-
-      <!-- Error del historial -->
-      <div id="movimientos-error" class="bm-error-box" style="display:none;">
-        <i class="bi bi-wifi-off"></i>
-        <h3>No pudimos conectar</h3>
-        <p>Revisa tu conexión a internet e inténtalo nuevamente.</p>
-        <button type="button" class="bm-btn-reintentar" id="btn-reintentar-movimientos">
-          <i class="bi bi-arrow-clockwise"></i> Reintentar
-        </button>
-      </div>
-    </section>
-  </main>
-
-  <!-- ============================================
-       BOTTOM NAV (móvil)
-       ============================================ -->
-  <nav class="bm-bottom-nav" aria-label="Navegación inferior">
-    <a href="#inicio" data-seccion="inicio" class="active">
-      <i class="bi bi-house-door-fill"></i>
-      <span>Inicio</span>
-    </a>
-    <a href="#movimientos" data-seccion="movimientos">
-      <i class="bi bi-list-ul"></i>
-      <span>Movimientos</span>
-    </a>
-    <a href="estadodecuenta.html">
-      <i class="bi bi-file-earmark-bar-graph"></i>
-      <span>Estado de cuenta</span>
-    </a>
-  </nav>
-
-  <!-- ============================================
-       MODAL DE REGISTRO DE MOVIMIENTO
-       ============================================ -->
-  <div class="bm-modal-backdrop" id="modal-backdrop" aria-hidden="true"></div>
-  <aside class="bm-modal" id="modal-registro" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" hidden>
-    <div class="bm-modal-header">
-      <h3 class="bm-modal-titulo" id="modal-titulo">Registrar movimiento</h3>
-      <button type="button" class="bm-modal-cerrar" id="modal-cerrar" aria-label="Cerrar">
-        <i class="bi bi-x-lg"></i>
-      </button>
-    </div>
-    <div class="bm-modal-body">
-      <form id="form-movimiento" novalidate>
-
-        <!-- Cuenta -->
-        <div class="bm-form-grupo">
-          <label class="bm-form-label">Cuenta</label>
-          <div class="bm-selector" id="selector-cuenta">
-            <button type="button" class="bm-selector-opcion activa" data-cuenta="casa">
-              <i class="bi bi-house-door"></i>
-              <span>Casa</span>
-            </button>
-            <button type="button" class="bm-selector-opcion" data-cuenta="personal">
-              <i class="bi bi-person"></i>
-              <span>Personal</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Tipo -->
-        <div class="bm-form-grupo">
-          <label class="bm-form-label">Tipo de movimiento</label>
-          <div class="bm-selector" id="selector-tipo">
-            <button type="button" class="bm-selector-opcion tipo-ingreso" data-tipo="ingreso">
-              <i class="bi bi-plus-circle"></i>
-              <span>Ingreso</span>
-            </button>
-            <button type="button" class="bm-selector-opcion tipo-gasto" data-tipo="gasto">
-              <i class="bi bi-dash-circle"></i>
-              <span>Gasto</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Categoría -->
-        <div class="bm-form-grupo">
-          <label class="bm-form-label" for="campo-categoria">Categoría</label>
-          <select id="campo-categoria" class="bm-form-select" required>
-            <option value="">Selecciona una categoría</option>
-            <option value="servicios">Servicios</option>
-            <option value="alimentacion">Alimentación</option>
-            <option value="otros">Otros</option>
-          </select>
-          <div class="bm-form-error" id="error-categoria">Selecciona una categoría.</div>
-        </div>
-
-        <!-- Subcategoría (autocomplete) -->
-        <div class="bm-form-grupo">
-          <label class="bm-form-label" for="campo-subcategoria">Subcategoría</label>
-          <div class="bm-autocomplete-wrap">
+      <form id="form-login" novalidate>
+        <div class="bm-login-form-grupo">
+          <label for="login-email">Correo electrónico</label>
+          <div class="bm-login-input-wrap">
             <input
-              type="text"
-              id="campo-subcategoria"
-              class="bm-form-input"
-              placeholder="Escribe para buscar o crear"
-              autocomplete="off"
+              type="email"
+              id="login-email"
+              autocomplete="email"
+              placeholder="martha@ejemplo.com"
               required
             />
-            <div class="bm-autocomplete-lista" id="autocomplete-lista" role="listbox"></div>
           </div>
-          <div class="bm-form-error" id="error-subcategoria">Indica una subcategoría.</div>
         </div>
 
-        <!-- Monto -->
-        <div class="bm-form-grupo">
-          <label class="bm-form-label" for="campo-monto">Monto</label>
-          <input
-            type="number"
-            id="campo-monto"
-            class="bm-form-input"
-            placeholder="0.00"
-            min="0.01"
-            step="0.01"
-            inputmode="decimal"
-            required
-          />
-          <div class="bm-form-error" id="error-monto">Ingresa un monto válido mayor a cero.</div>
+        <div class="bm-login-form-grupo">
+          <label for="login-password">Contraseña</label>
+          <div class="bm-login-input-wrap">
+            <input
+              type="password"
+              id="login-password"
+              autocomplete="current-password"
+              placeholder="••••••••"
+              required
+            />
+            <button type="button" class="bm-toggle-pass" id="toggle-password" aria-label="Mostrar u ocultar contraseña">
+              <i class="bi bi-eye"></i>
+            </button>
+          </div>
         </div>
 
-        <!-- Fecha -->
-        <div class="bm-form-grupo">
-          <label class="bm-form-label" for="campo-fecha">Fecha</label>
-          <input
-            type="date"
-            id="campo-fecha"
-            class="bm-form-input"
-            required
-          />
-          <div class="bm-form-error" id="error-fecha">Selecciona una fecha.</div>
-        </div>
-
-        <!-- Descripción -->
-        <div class="bm-form-grupo">
-          <label class="bm-form-label" for="campo-descripcion">Descripción <span class="bm-text-suave" style="text-transform:none;letter-spacing:0;font-weight:400;">(opcional)</span></label>
-          <textarea
-            id="campo-descripcion"
-            class="bm-form-textarea"
-            placeholder="Notas adicionales sobre este movimiento"
-            maxlength="280"
-          ></textarea>
-        </div>
-
-        <button type="submit" class="bm-btn-guardar" id="btn-guardar">
-          <span id="btn-guardar-texto">Guardar movimiento</span>
-          <span id="btn-guardar-loader" style="display:none;"><span class="bm-spinner bm-spinner-sm"></span></span>
+        <button type="submit" class="bm-login-btn" id="btn-login">
+          <span id="btn-login-texto">Iniciar sesión</span>
+          <span id="btn-login-loader" style="display:none;"><span class="bm-spinner bm-spinner-sm"></span></span>
         </button>
       </form>
-    </div>
-  </aside>
 
-  <!-- ============================================
-       TOASTS
-       ============================================ -->
-  <div class="bm-toasts" id="bm-toasts" aria-live="polite" aria-atomic="true"></div>
-
-  <!-- ============================================
-       LOADER GLOBAL
-       ============================================ -->
-  <div class="bm-loader-overlay" id="loader-global" role="status" aria-label="Cargando">
-    <div class="bm-loader-card">
-      <span class="bm-spinner"></span>
-      <span id="loader-global-texto">Procesando…</span>
+      <p class="bm-login-footer">
+        Banco Martha · Finanzas personales con elegancia
+      </p>
     </div>
   </div>
 
   <!-- ============================================
-       SUPABASE JS (CDN)
+       APP PRINCIPAL (oculta hasta autenticar)
        ============================================ -->
+  <div id="app-principal" class="bm-oculto">
+
+    <!-- HEADER PERMANENTE -->
+    <header class="bm-header">
+      <div class="bm-header-inner">
+        <a href="#" class="bm-brand" id="brand-link" aria-label="Banco Martha — Inicio">
+          <div class="bm-logo" id="bm-logo">
+            <span class="bm-logo-fallback" aria-hidden="true">BM</span>
+          </div>
+          <div class="bm-brand-text">
+            <span class="bm-brand-name">Banco Martha</span>
+            <span class="bm-brand-tagline">Finanzas personales</span>
+          </div>
+        </a>
+
+        <nav class="bm-header-nav" aria-label="Navegación principal">
+          <a href="#inicio" data-seccion="inicio" class="active">
+            <i class="bi bi-house-door"></i> Inicio
+          </a>
+          <a href="#movimientos" data-seccion="movimientos">
+            <i class="bi bi-list-ul"></i> Movimientos
+          </a>
+          <a href="estadodecuenta.html">
+            <i class="bi bi-file-earmark-bar-graph"></i> Estado de cuenta
+          </a>
+          <button type="button" class="bm-btn-logout" id="btn-logout" aria-label="Cerrar sesión">
+            <i class="bi bi-box-arrow-right"></i> Salir
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="bm-main">
+
+      <!-- SECCIÓN: INICIO / DASHBOARD -->
+      <section id="seccion-inicio" class="bm-seccion activa" aria-labelledby="titulo-inicio">
+        <div class="bm-seccion-titulo">
+          <div>
+            <h2 id="titulo-inicio">Tus cuentas</h2>
+            <p class="bm-seccion-subtitulo" id="resumen-periodo">Resumen del mes actual</p>
+          </div>
+        </div>
+
+        <div class="bm-cuentas-grid" id="cuentas-grid"></div>
+
+        <div class="bm-acciones-rapidas">
+          <button type="button" class="bm-btn-accion bm-btn-ingreso" id="btn-ingreso-global" aria-label="Registrar un ingreso">
+            <i class="bi bi-plus-circle"></i>
+            <span class="bm-btn-accion-label">Ingreso</span>
+          </button>
+          <button type="button" class="bm-btn-accion bm-btn-gasto" id="btn-gasto-global" aria-label="Registrar un gasto">
+            <i class="bi bi-dash-circle"></i>
+            <span class="bm-btn-accion-label">Gasto</span>
+          </button>
+        </div>
+
+        <div id="dashboard-error" class="bm-error-box" style="display:none;">
+          <i class="bi bi-wifi-off"></i>
+          <h3>No pudimos conectar</h3>
+          <p>Revisa tu conexión a internet e inténtalo nuevamente.</p>
+          <button type="button" class="bm-btn-reintentar" id="btn-reintentar-dashboard">
+            <i class="bi bi-arrow-clockwise"></i> Reintentar
+          </button>
+        </div>
+      </section>
+            <!-- SECCIÓN: MOVIMIENTOS / HISTORIAL -->
+      <section id="seccion-movimientos" class="bm-seccion" aria-labelledby="titulo-movimientos">
+        <div class="bm-seccion-titulo">
+          <div>
+            <h2 id="titulo-movimientos">Movimientos</h2>
+            <p class="bm-seccion-subtitulo">Historial completo de ingresos y gastos</p>
+          </div>
+        </div>
+
+        <div class="bm-filtros">
+          <div class="bm-filtros-grid">
+            <div class="bm-filtro-campo">
+              <label for="filtro-cuenta">Cuenta</label>
+              <select id="filtro-cuenta">
+                <option value="todas">Todas las cuentas</option>
+                <option value="casa">Casa</option>
+                <option value="personal">Personal</option>
+              </select>
+            </div>
+            <div class="bm-filtro-campo">
+              <label for="filtro-tipo">Tipo</label>
+              <select id="filtro-tipo">
+                <option value="todos">Todos</option>
+                <option value="ingreso">Ingresos</option>
+                <option value="gasto">Gastos</option>
+              </select>
+            </div>
+            <div class="bm-filtro-campo">
+              <label for="filtro-categoria">Categoría</label>
+              <select id="filtro-categoria">
+                <option value="todas">Todas</option>
+                <option value="servicios">Servicios</option>
+                <option value="alimentacion">Alimentación</option>
+                <option value="otros">Otros</option>
+              </select>
+            </div>
+            <div class="bm-filtro-campo">
+              <label for="filtro-periodo">Periodo</label>
+              <select id="filtro-periodo">
+                <option value="mes">Este mes</option>
+                <option value="anterior">Mes anterior</option>
+                <option value="3meses">Últimos 3 meses</option>
+                <option value="6meses">Últimos 6 meses</option>
+                <option value="anio">Este año</option>
+                <option value="todo">Todo</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="bm-resumen-mes" id="resumen-movimientos">
+          <div class="bm-resumen-item ingresos">
+            <div class="bm-resumen-item-label"><i class="bi bi-arrow-down-left"></i> Ingresos</div>
+            <div class="bm-resumen-item-valor" id="resumen-ingresos">$0.00</div>
+          </div>
+          <div class="bm-resumen-item gastos">
+            <div class="bm-resumen-item-label"><i class="bi bi-arrow-up-right"></i> Gastos</div>
+            <div class="bm-resumen-item-valor" id="resumen-gastos">$0.00</div>
+          </div>
+          <div class="bm-resumen-item">
+            <div class="bm-resumen-item-label"><i class="bi bi-wallet2"></i> Balance</div>
+            <div class="bm-resumen-item-valor" id="resumen-balance">$0.00</div>
+          </div>
+        </div>
+
+        <div class="bm-movimientos-lista" id="movimientos-lista"></div>
+
+        <div class="bm-movimientos-tabla-wrap">
+          <table class="bm-movimientos-tabla">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Cuenta</th>
+                <th>Tipo</th>
+                <th>Categoría</th>
+                <th>Subcategoría</th>
+                <th>Descripción</th>
+                <th style="text-align:right;">Monto</th>
+              </tr>
+            </thead>
+            <tbody id="movimientos-tabla-body"></tbody>
+          </table>
+        </div>
+
+        <div id="movimientos-vacio" class="bm-vacio" style="display:none;">
+          <i class="bi bi-inbox"></i>
+          <h3>Sin movimientos</h3>
+          <p>Aún no hay movimientos que coincidan con los filtros seleccionados.</p>
+        </div>
+
+        <div id="movimientos-error" class="bm-error-box" style="display:none;">
+          <i class="bi bi-wifi-off"></i>
+          <h3>No pudimos conectar</h3>
+          <p>Revisa tu conexión a internet e inténtalo nuevamente.</p>
+          <button type="button" class="bm-btn-reintentar" id="btn-reintentar-movimientos">
+            <i class="bi bi-arrow-clockwise"></i> Reintentar
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTTOM NAV (móvil) -->
+    <nav class="bm-bottom-nav" aria-label="Navegación inferior">
+      <a href="#inicio" data-seccion="inicio" class="active">
+        <i class="bi bi-house-door-fill"></i>
+        <span>Inicio</span>
+      </a>
+      <a href="#movimientos" data-seccion="movimientos">
+        <i class="bi bi-list-ul"></i>
+        <span>Movimientos</span>
+      </a>
+      <a href="estadodecuenta.html">
+        <i class="bi bi-file-earmark-bar-graph"></i>
+        <span>Estado de cuenta</span>
+      </a>
+    </nav>
+
+    <!-- MODAL DE REGISTRO DE MOVIMIENTO -->
+    <div class="bm-modal-backdrop" id="modal-backdrop" aria-hidden="true"></div>
+    <aside class="bm-modal" id="modal-registro" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" hidden>
+      <div class="bm-modal-header">
+        <h3 class="bm-modal-titulo" id="modal-titulo">Registrar movimiento</h3>
+        <button type="button" class="bm-modal-cerrar" id="modal-cerrar" aria-label="Cerrar">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <div class="bm-modal-body">
+        <form id="form-movimiento" novalidate>
+
+          <!-- Cuenta -->
+          <div class="bm-form-grupo">
+            <label class="bm-form-label">Cuenta</label>
+            <div class="bm-selector" id="selector-cuenta">
+              <button type="button" class="bm-selector-opcion activa" data-cuenta="casa">
+                <i class="bi bi-house-door"></i>
+                <span>Casa</span>
+              </button>
+              <button type="button" class="bm-selector-opcion" data-cuenta="personal">
+                <i class="bi bi-person"></i>
+                <span>Personal</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tipo -->
+          <div class="bm-form-grupo">
+            <label class="bm-form-label">Tipo de movimiento</label>
+            <div class="bm-selector" id="selector-tipo">
+              <button type="button" class="bm-selector-opcion tipo-ingreso" data-tipo="ingreso">
+                <i class="bi bi-plus-circle"></i>
+                <span>Ingreso</span>
+              </button>
+              <button type="button" class="bm-selector-opcion tipo-gasto" data-tipo="gasto">
+                <i class="bi bi-dash-circle"></i>
+                <span>Gasto</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Categorías (sólo para gastos) -->
+          <div class="bm-form-grupo bm-oculto" id="grupo-categoria">
+            <label class="bm-form-label">Categoría</label>
+            <div class="bm-selector-categorias" id="selector-categorias">
+              <!-- Se rellena dinámicamente desde Supabase -->
+            </div>
+            <div class="bm-form-error" id="error-categoria">Selecciona una categoría.</div>
+          </div>
+
+          <!-- Subcategoría (autocomplete) -->
+          <div class="bm-form-grupo">
+            <label class="bm-form-label" for="campo-subcategoria">Subcategoría</label>
+            <div class="bm-autocomplete-wrap">
+              <input
+                type="text"
+                id="campo-subcategoria"
+                class="bm-form-input"
+                placeholder="Escribe para buscar o crear"
+                autocomplete="off"
+                required
+              />
+              <div class="bm-autocomplete-lista" id="autocomplete-lista" role="listbox"></div>
+            </div>
+            <div class="bm-form-error" id="error-subcategoria">Indica una subcategoría.</div>
+          </div>
+
+          <!-- Monto -->
+          <div class="bm-form-grupo">
+            <label class="bm-form-label" for="campo-monto">Monto</label>
+            <input
+              type="number"
+              id="campo-monto"
+              class="bm-form-input"
+              placeholder="0.00"
+              min="0.01"
+              step="0.01"
+              inputmode="decimal"
+              required
+            />
+            <div class="bm-form-error" id="error-monto">Ingresa un monto válido mayor a cero.</div>
+          </div>
+
+          <!-- Fecha -->
+          <div class="bm-form-grupo">
+            <label class="bm-form-label" for="campo-fecha">Fecha</label>
+            <input
+              type="date"
+              id="campo-fecha"
+              class="bm-form-input"
+              required
+            />
+            <div class="bm-form-error" id="error-fecha">Selecciona una fecha.</div>
+          </div>
+
+          <!-- Descripción -->
+          <div class="bm-form-grupo">
+            <label class="bm-form-label" for="campo-descripcion">
+              Descripción <span class="bm-text-suave" style="text-transform:none;letter-spacing:0;font-weight:400;">(opcional)</span>
+            </label>
+            <textarea
+              id="campo-descripcion"
+              class="bm-form-textarea"
+              placeholder="Notas adicionales sobre este movimiento"
+              maxlength="280"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="bm-btn-guardar" id="btn-guardar">
+            <span id="btn-guardar-texto">Guardar movimiento</span>
+            <span id="btn-guardar-loader" style="display:none;"><span class="bm-spinner bm-spinner-sm"></span></span>
+          </button>
+        </form>
+      </div>
+    </aside>
+
+    <!-- TOASTS -->
+    <div class="bm-toasts" id="bm-toasts" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- LOADER GLOBAL -->
+    <div class="bm-loader-overlay" id="loader-global" role="status" aria-label="Cargando">
+      <div class="bm-loader-card">
+        <span class="bm-spinner"></span>
+        <span id="loader-global-texto">Procesando…</span>
+      </div>
+    </div>
+
+  </div> <!-- fin app-principal -->
+
+  <!-- SUPABASE JS (CDN) -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <!-- ============================================
-       LÓGICA DE LA APLICACIÓN
-       ============================================ -->
-  <script>
+    <script>
   (function () {
     'use strict';
 
     /* ============================================================
        CONFIGURACIÓN DE SUPABASE
        ------------------------------------------------------------
-       Sustituye los valores siguientes por tus credenciales reales.
+       IMPORTANTE: Sustituye estos valores por los de tu proyecto.
+       Encuéntralos en Supabase → Project Settings → API
        NUNCA coloques aquí la service_role key.
        ============================================================ */
-    const SUPABASE_URL = 'TU_SUPABASE_URL';
-    const SUPABASE_ANON_KEY = 'TU_SUPABASE_ANON_KEY';
+    const SUPABASE_URL = 'PEGA_AQUI_TU_PROJECT_URL';
+    const SUPABASE_ANON_KEY = 'PEGA_AQUI_TU_PUBLISHABLE_KEY';
 
     /* ============================================================
        ESTADO GLOBAL
        ============================================================ */
     const state = {
       supabase: null,
-      usuario: null,                // { id, email }
-      cuentas: [],                  // [{ id, nombre, slug }]
-      movimientos: [],              // todos los movimientos del usuario
-      categorias: [                 // fijas por diseño
-        { id: 'servicios', nombre: 'Servicios' },
-        { id: 'alimentacion', nombre: 'Alimentación' },
-        { id: 'otros', nombre: 'Otros' }
-      ],
-      subcategorias: [],            // [{ id, categoria_id, nombre, nombre_normalizado }]
+      usuario: null,              // { id, email }
+      cuentas: [],                // [{ id, nombre, slug }]
+      categorias: [],             // [{ id, nombre, slug }]  (desde BD)
+      subcategorias: [],          // [{ id, tipo, categoria_id, nombre, nombre_normalizado }]
+      movimientos: [],
       seccionActual: 'inicio',
       filtros: {
         cuenta: 'todas',
@@ -1757,7 +2077,7 @@
       formulario: {
         cuenta: 'casa',
         tipo: null,
-        categoria: '',
+        categoria: null,          // null para ingresos
         subcategoriaId: null,
         subcategoriaNombre: '',
         monto: null,
@@ -1767,7 +2087,8 @@
       cargando: {
         dashboard: false,
         movimientos: false,
-        guardando: false
+        guardando: false,
+        login: false
       }
     };
 
@@ -1781,7 +2102,7 @@
       if (texto == null) return '';
       return String(texto)
         .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '') // elimina acentos
+        .replace(/[\u0300-\u036f]/g, '')
         .toLowerCase()
         .trim()
         .replace(/\s+/g, ' ');
@@ -1815,16 +2136,20 @@
 
     function nombreCategoria(id) {
       const c = state.categorias.find(x => x.id === id);
-      return c ? c.nombre : id;
-    }
-
-    function nombreCuenta(slug) {
-      const c = state.cuentas.find(x => x.slug === slug);
-      return c ? c.nombre : slug;
+      return c ? c.nombre : (id || '—');
     }
 
     function slugCuenta(nombre) {
       return normalizar(nombre || '').replace(/\s+/g, '_');
+    }
+
+    function escapeHTML(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     /* ============================================================
@@ -1835,60 +2160,160 @@
         console.error('Supabase JS no se cargó.');
         return false;
       }
-      if (!SUPABASE_URL || SUPABASE_URL === 'TU_SUPABASE_URL' ||
-          !SUPABASE_ANON_KEY || SUPABASE_ANON_KEY === 'TU_SUPABASE_ANON_KEY') {
-        console.warn('Configura SUPABASE_URL y SUPABASE_ANON_KEY para conectar con Supabase.');
+      if (!SUPABASE_URL || SUPABASE_URL === 'PEGA_AQUI_TU_PROJECT_URL' ||
+          !SUPABASE_ANON_KEY || SUPABASE_ANON_KEY === 'PEGA_AQUI_TU_PUBLISHABLE_KEY') {
+        console.error('Configura SUPABASE_URL y SUPABASE_ANON_KEY en el script principal.');
+        mostrarErrorConfig();
         return false;
       }
       state.supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
       return true;
     }
 
-    async function asegurarSesion() {
-      const sb = state.supabase;
-      const { data, error } = await sb.auth.getSession();
-      if (error) throw error;
-
-      if (!data.session) {
-        // Flujo de autenticación: aquí se puede implementar login con email,
-        // magic link, OAuth, etc. Por ahora se asume una sesión anónima de
-        // desarrollo para facilitar pruebas. Sustituye este bloque por tu
-        // flujo real de autenticación.
-        //
-        // EJEMPLO (descomenta y adapta):
-        // const { data: s, error: e } = await sb.auth.signInWithPassword({
-        //   email: 'martha@bancomartha.app', password: '***'
-        // });
-        // if (e) throw e;
-        // state.usuario = { id: s.user.id, email: s.user.email };
-        //
-        // MODO PRUEBA (eliminar en producción):
-        state.usuario = { id: 'usuario-demo', email: 'demo@bancomartha.app' };
-        return;
-      }
-
-      state.usuario = {
-        id: data.session.user.id,
-        email: data.session.user.email
-      };
+    function mostrarErrorConfig() {
+      const pantalla = $('#pantalla-login');
+      const err = $('#login-error');
+      pantalla.style.display = 'flex';
+      err.textContent = 'Configura las credenciales de Supabase en el archivo index.html para comenzar.';
+      err.classList.add('visible');
     }
 
     /* ============================================================
        LOGO — reemplazo por imagen real si existe
        ============================================================ */
     function inicializarLogo() {
-      const cont = $('#bm-logo');
-      if (!cont) return;
-      const img = new Image();
-      img.alt = 'Banco Martha';
-      img.src = 'logo-banco-martha.png';
-      img.onload = () => {
-        cont.innerHTML = '';
-        cont.appendChild(img);
+      const cargarEn = (contenedor, claseFallback) => {
+        if (!contenedor) return;
+        const img = new Image();
+        img.alt = 'Banco Martha';
+        img.src = 'logo-banco-martha.png';
+        img.onload = () => {
+          contenedor.innerHTML = '';
+          contenedor.appendChild(img);
+        };
       };
-      img.onerror = () => {
-        // Conserva el fallback "BM"
+      cargarEn($('#bm-logo'), 'bm-logo-fallback');
+      cargarEn($('#login-logo'), 'bm-login-logo-fallback');
+    }
+
+    /* ============================================================
+       AUTENTICACIÓN
+       ============================================================ */
+    async function iniciarSesion(email, password) {
+      if (state.cargando.login) return;
+      state.cargando.login = true;
+
+      const btn = $('#btn-login');
+      const btnTexto = $('#btn-login-texto');
+      const btnLoader = $('#btn-login-loader');
+      const errBox = $('#login-error');
+      errBox.classList.remove('visible');
+      btn.disabled = true;
+      btnTexto.textContent = 'Iniciando sesión…';
+      btnLoader.style.display = 'inline-block';
+
+      try {
+        const { data, error } = await state.supabase.auth.signInWithPassword({
+          email: email.trim(),
+          password: password
+        });
+
+        if (error) throw error;
+        if (!data.session || !data.user) {
+          throw new Error('No se pudo iniciar la sesión.');
+        }
+
+        state.usuario = { id: data.user.id, email: data.user.email };
+        entrarAApp();
+      } catch (err) {
+        console.error('Error login:', err);
+        let mensaje = 'No se pudo iniciar sesión. Revisa tus datos.';
+        if (err && err.message) {
+          if (err.message.toLowerCase().includes('invalid login credentials')) {
+            mensaje = 'Correo o contraseña incorrectos.';
+          } else if (err.message.toLowerCase().includes('email not confirmed')) {
+            mensaje = 'Debes confirmar tu correo antes de iniciar sesión.';
+          } else if (err.message.toLowerCase().includes('too many requests')) {
+            mensaje = 'Demasiados intentos. Espera un momento y vuelve a probar.';
+          }
+        }
+        errBox.textContent = mensaje;
+        errBox.classList.add('visible');
+      } finally {
+        state.cargando.login = false;
+        btn.disabled = false;
+        btnTexto.textContent = 'Iniciar sesión';
+        btnLoader.style.display = 'none';
+      }
+    }
+
+    async function cerrarSesion() {
+      try {
+        await state.supabase.auth.signOut();
+      } catch (err) {
+        console.error('Error cerrando sesión:', err);
+      } finally {
+        limpiarEstado();
+        mostrarPantallaLogin();
+      }
+    }
+
+    function limpiarEstado() {
+      state.usuario = null;
+      state.cuentas = [];
+      state.movimientos = [];
+      state.subcategorias = [];
+      state.formulario = {
+        cuenta: 'casa',
+        tipo: null,
+        categoria: null,
+        subcategoriaId: null,
+        subcategoriaNombre: '',
+        monto: null,
+        fecha: '',
+        descripcion: ''
       };
+    }
+
+    function mostrarPantallaLogin() {
+      $('#pantalla-login').style.display = 'flex';
+      $('#app-principal').classList.add('bm-oculto');
+      document.body.classList.add('sin-nav');
+      $('#form-login').reset();
+      $('#login-error').classList.remove('visible');
+    }
+
+    async function entrarAApp() {
+      $('#pantalla-login').style.display = 'none';
+      $('#app-principal').classList.remove('bm-oculto');
+      document.body.classList.remove('sin-nav');
+      await cargarCategorias();
+      await cargarDashboard();
+    }
+
+    function inicializarAuth() {
+      // Listener de cambios de autenticación
+      state.supabase.auth.onAuthStateChange(async (event, session) => {
+        if (event === 'SIGNED_IN' && session && session.user) {
+          state.usuario = { id: session.user.id, email: session.user.email };
+          entrarAApp();
+        } else if (event === 'SIGNED_OUT') {
+          limpiarEstado();
+          mostrarPantallaLogin();
+        } else if (event === 'TOKEN_REFRESHED' && session && session.user) {
+          state.usuario = { id: session.user.id, email: session.user.email };
+        }
+      });
+
+      // Verificar sesión existente (mantiene sesión al recargar)
+      state.supabase.auth.getSession().then(async ({ data }) => {
+        if (data.session && data.session.user) {
+          state.usuario = { id: data.session.user.id, email: data.session.user.email };
+          entrarAApp();
+        } else {
+          mostrarPantallaLogin();
+        }
+      });
     }
 
     /* ============================================================
@@ -1902,15 +2327,11 @@
       const destino = $('#seccion-' + seccion);
       if (destino) destino.classList.add('activa');
 
-      // Actualiza nav activa
       $$('[data-seccion]').forEach(a => {
         a.classList.toggle('active', a.dataset.seccion === seccion);
       });
 
-      if (seccion === 'movimientos') {
-        cargarMovimientos();
-      }
-
+      if (seccion === 'movimientos') cargarMovimientos();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1921,10 +2342,17 @@
           navegarA(a.dataset.seccion);
         });
       });
+
+      $('#brand-link').addEventListener('click', (e) => {
+        e.preventDefault();
+        navegarA('inicio');
+      });
+
+      $('#btn-logout').addEventListener('click', cerrarSesion);
     }
 
     /* ============================================================
-       SKELETONS Y ESTADOS DE CARGA
+       SKELETONS Y LOADERS
        ============================================================ */
     function pintarSkeletonCuenta() {
       return `
@@ -1953,8 +2381,7 @@
     }
 
     function mostrarErrorDashboard() {
-      const grid = $('#cuentas-grid');
-      grid.innerHTML = '';
+      $('#cuentas-grid').innerHTML = '';
       $('#dashboard-error').style.display = 'block';
     }
 
@@ -1982,8 +2409,8 @@
       el.innerHTML = `
         <i class="bi ${iconos[tipo] || iconos.aviso}"></i>
         <div class="bm-toast-texto">
-          <div class="bm-toast-titulo">${titulo}</div>
-          ${mensaje ? `<div>${mensaje}</div>` : ''}
+          <div class="bm-toast-titulo">${escapeHTML(titulo)}</div>
+          ${mensaje ? `<div>${escapeHTML(mensaje)}</div>` : ''}
         </div>
       `;
       cont.appendChild(el);
@@ -1996,10 +2423,62 @@
     }
 
     /* ============================================================
-       CARGA DE DATOS — DASHBOARD
+       CARGA DE CATEGORÍAS (fijas desde BD)
+       ============================================================ */
+    async function cargarCategorias() {
+      try {
+        const { data, error } = await state.supabase
+          .from('categorias')
+          .select('id, nombre, slug')
+          .order('id');
+        if (error) throw error;
+        state.categorias = data || [];
+        renderSelectorCategorias();
+      } catch (err) {
+        console.error('Error cargando categorías:', err);
+      }
+    }
+
+    function renderSelectorCategorias() {
+      const cont = $('#selector-categorias');
+      cont.innerHTML = '';
+      const iconos = {
+        'servicios': 'bi-lightning-charge',
+        'alimentacion': 'bi-basket',
+        'otros': 'bi-three-dots'
+      };
+      state.categorias.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'bm-cat-opcion';
+        btn.dataset.categoria = cat.id;
+        btn.innerHTML = `
+          <i class="bi ${iconos[cat.id] || 'bi-tag'}"></i>
+          <span>${escapeHTML(cat.nombre)}</span>
+        `;
+        btn.addEventListener('click', () => {
+          state.formulario.categoria = cat.id;
+          state.formulario.subcategoriaId = null;
+          state.formulario.subcategoriaNombre = '';
+          $('#campo-subcategoria').value = '';
+          actualizarSelectorCategorias();
+          cerrarAutocomplete();
+        });
+        cont.appendChild(btn);
+      });
+    }
+
+    function actualizarSelectorCategorias() {
+      $$('#selector-categorias .bm-cat-opcion').forEach(btn => {
+        btn.classList.toggle('activa', btn.dataset.categoria === state.formulario.categoria);
+      });
+    }
+
+    /* ============================================================
+       CARGA DEL DASHBOARD
        ============================================================ */
     async function cargarDashboard() {
-      if (state.cargando.dashboard) return;
+      if (state.cargando.dashboard || !state.usuario) return;
       state.cargando.dashboard = true;
       mostrarSkeletonsDashboard();
 
@@ -2020,25 +2499,22 @@
           slug: c.slug || slugCuenta(c.nombre)
         }));
 
-        // 2. Movimientos del mes actual (para tarjetas)
+        // 2. Movimientos del mes actual
         const hoy = new Date();
-        const inicioMes = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
-        const isoInicio = fechaHoyISO().slice(0, 8) + '01'; // YYYY-MM-01
+        const isoInicio = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}-01`;
 
         const { data: movs, error: errMovs } = await sb
           .from('movimientos')
           .select(`
             id, tipo, monto, fecha,
-            cuenta:cuentas(id, slug),
-            categoria:categorias(id, slug, nombre),
-            subcategoria:subcategorias(id, nombre)
+            cuenta:cuentas(id, slug)
           `)
           .eq('usuario_id', state.usuario.id)
           .gte('fecha', isoInicio);
 
         if (errMovs) throw errMovs;
 
-        // 3. Calcular saldos históricos por cuenta
+        // 3. Todos los movimientos para calcular saldo histórico
         const { data: todosMovs, error: errTodos } = await sb
           .from('movimientos')
           .select('tipo, monto, cuenta:cuentas(slug)')
@@ -2046,29 +2522,18 @@
 
         if (errTodos) throw errTodos;
 
-        // Consolidar por cuenta
+        // Consolidar saldos
         const stats = {};
         state.cuentas.forEach(c => {
-          stats[c.slug] = { saldo: 0, ingresos: 0, gastos: 0 };
+          stats[c.slug] = { saldo: 0, ingresosMes: 0, gastosMes: 0 };
         });
 
         (todosMovs || []).forEach(m => {
           const slug = m.cuenta?.slug;
           if (!slug || !stats[slug]) return;
           const monto = Number(m.monto) || 0;
-          if (m.tipo === 'ingreso') {
-            stats[slug].saldo += monto;
-            stats[slug].ingresos += monto;
-          } else if (m.tipo === 'gasto') {
-            stats[slug].saldo -= monto;
-            stats[slug].gastos += monto;
-          }
-        });
-
-        // Resetear ingresos/gastos del mes y recalcular
-        state.cuentas.forEach(c => {
-          stats[c.slug].ingresosMes = 0;
-          stats[c.slug].gastosMes = 0;
+          if (m.tipo === 'ingreso') stats[slug].saldo += monto;
+          else if (m.tipo === 'gasto') stats[slug].saldo -= monto;
         });
 
         (movs || []).forEach(m => {
@@ -2093,7 +2558,6 @@
       const grid = $('#cuentas-grid');
       grid.innerHTML = '';
 
-      // Orden: Casa primero, luego Personal, luego otras
       const orden = ['casa', 'personal'];
       const cuentasOrdenadas = [...state.cuentas].sort((a, b) => {
         const ia = orden.indexOf(a.slug);
@@ -2115,7 +2579,7 @@
           <div>
             <div class="bm-cuenta-header">
               <div class="bm-cuenta-icono"><i class="bi ${icono}"></i></div>
-              <h3 class="bm-cuenta-nombre">${cuenta.nombre}</h3>
+              <h3 class="bm-cuenta-nombre">${escapeHTML(cuenta.nombre)}</h3>
             </div>
             <div class="bm-cuenta-saldo-wrap">
               <div class="bm-cuenta-saldo-label">Saldo disponible</div>
@@ -2139,34 +2603,29 @@
         `;
         grid.appendChild(card);
 
-        // Animación de entrada escalonada
         requestAnimationFrame(() => {
           setTimeout(() => card.classList.add('visible'), idx * 120);
         });
 
-        // Acción: abrir modal con cuenta preseleccionada
         card.querySelector('.bm-cuenta-action').addEventListener('click', () => {
           abrirModalRegistro({ cuenta: cuenta.slug });
         });
       });
 
-      // Actualiza periodo mostrado
       const mes = new Date().toLocaleDateString('es-MX', { month: 'long', year: 'numeric' });
       $('#resumen-periodo').textContent = `Resumen de ${mes}`;
     }
 
     /* ============================================================
-       CARGA DE DATOS — MOVIMIENTOS (HISTORIAL)
+       HISTORIAL DE MOVIMIENTOS
        ============================================================ */
     async function cargarMovimientos() {
-      if (state.cargando.movimientos) return;
+      if (state.cargando.movimientos || !state.usuario) return;
       state.cargando.movimientos = true;
 
       const lista = $('#movimientos-lista');
       const tbody = $('#movimientos-tabla-body');
-      lista.innerHTML = `
-        <div class="bm-vacio"><span class="bm-spinner bm-spinner-oscuro" style="width:28px;height:28px;display:inline-block;"></span></div>
-      `;
+      lista.innerHTML = `<div class="bm-vacio"><span class="bm-spinner bm-spinner-oscuro" style="width:28px;height:28px;display:inline-block;"></span></div>`;
       tbody.innerHTML = '';
       $('#movimientos-vacio').style.display = 'none';
       $('#movimientos-error').style.display = 'none';
@@ -2178,30 +2637,27 @@
         let query = sb
           .from('movimientos')
           .select(`
-            id, tipo, monto, fecha, descripcion,
+            id, tipo, monto, fecha, descripcion, categoria_id,
             cuenta:cuentas(id, nombre, slug),
             categoria:categorias(id, slug, nombre),
             subcategoria:subcategorias(id, nombre)
           `)
           .eq('usuario_id', state.usuario.id);
 
-        // Filtro cuenta
         if (f.cuenta !== 'todas') {
           const c = state.cuentas.find(x => x.slug === f.cuenta);
           if (c) query = query.eq('cuenta_id', c.id);
         }
 
-        // Filtro categoría
+        // Filtro categoría (sólo aplica a gastos)
         if (f.categoria !== 'todas') {
           query = query.eq('categoria_id', f.categoria);
         }
 
-        // Filtro tipo
         if (f.tipo !== 'todos') {
           query = query.eq('tipo', f.tipo);
         }
 
-        // Filtro periodo
         const rango = calcularRangoPeriodo(f.periodo);
         if (rango.desde) query = query.gte('fecha', rango.desde);
         if (rango.hasta) query = query.lte('fecha', rango.hasta);
@@ -2255,7 +2711,7 @@
           break;
         case 'todo':
         default:
-          // sin filtros
+          break;
       }
       return { desde, hasta };
     }
@@ -2275,30 +2731,28 @@
       }
       vacio.style.display = 'none';
 
-      // Resumen
       actualizarResumen(state.movimientos);
 
       state.movimientos.forEach((m, idx) => {
         const esIngreso = m.tipo === 'ingreso';
         const signo = esIngreso ? '+' : '−';
         const icono = esIngreso ? 'bi-arrow-down-left' : 'bi-arrow-up-right';
-        const catNombre = m.categoria?.nombre || '—';
+        const catNombre = esIngreso ? '—' : (m.categoria?.nombre || '—');
         const subNombre = m.subcategoria?.nombre || '—';
         const cuentaNombre = m.cuenta?.nombre || '—';
         const cuentaSlug = m.cuenta?.slug || 'casa';
 
-        // Card móvil
         const card = document.createElement('article');
         card.className = `bm-movimiento ${m.tipo}`;
         card.style.animationDelay = `${Math.min(idx * 30, 400)}ms`;
         card.innerHTML = `
           <div class="bm-movimiento-icono"><i class="bi ${icono}"></i></div>
           <div class="bm-movimiento-info">
-            <div class="bm-movimiento-categoria">${catNombre} · ${subNombre}</div>
+            <div class="bm-movimiento-categoria">${esIngreso ? escapeHTML(subNombre) : escapeHTML(catNombre) + ' · ' + escapeHTML(subNombre)}</div>
             <div class="bm-movimiento-detalle">
               <span>${formatearFecha(m.fecha)}</span>
               <span class="sep">•</span>
-              <span>${cuentaNombre}</span>
+              <span>${escapeHTML(cuentaNombre)}</span>
               ${m.descripcion ? `<span class="sep">•</span><span>${escapeHTML(m.descripcion)}</span>` : ''}
             </div>
           </div>
@@ -2306,14 +2760,13 @@
         `;
         lista.appendChild(card);
 
-        // Fila de tabla desktop
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td>${formatearFecha(m.fecha)}</td>
-          <td><span class="bm-badge-cuenta ${cuentaSlug}">${cuentaNombre}</span></td>
+          <td><span class="bm-badge-cuenta ${cuentaSlug}">${escapeHTML(cuentaNombre)}</span></td>
           <td><span class="bm-badge-tipo ${m.tipo}"><i class="bi ${icono}"></i> ${esIngreso ? 'Ingreso' : 'Gasto'}</span></td>
-          <td>${catNombre}</td>
-          <td>${subNombre}</td>
+          <td>${escapeHTML(catNombre)}</td>
+          <td>${escapeHTML(subNombre)}</td>
           <td>${m.descripcion ? escapeHTML(m.descripcion) : '<span class="bm-text-suave">—</span>'}</td>
           <td style="text-align:right; font-family: var(--bm-font-serif); font-weight:700;" class="${esIngreso ? 'bm-text-ingreso' : 'bm-text-gasto'}">
             ${signo}${formatearMoneda(m.monto)}
@@ -2338,15 +2791,6 @@
       el.style.color = balance >= 0 ? 'var(--bm-ingreso)' : 'var(--bm-gasto)';
     }
 
-    function escapeHTML(s) {
-      return String(s || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
     /* ============================================================
        MODAL DE REGISTRO
        ============================================================ */
@@ -2356,28 +2800,23 @@
       if (opts.cuenta) state.formulario.cuenta = opts.cuenta;
       if (opts.tipo) state.formulario.tipo = opts.tipo;
 
-      // Actualiza UI de selectores
       actualizarSelectorCuenta();
       actualizarSelectorTipo();
+      actualizarVisibilidadCategoria();
 
-      // Fecha por defecto = hoy
       $('#campo-fecha').value = fechaHoyISO();
       state.formulario.fecha = fechaHoyISO();
 
       const modal = $('#modal-registro');
       const backdrop = $('#modal-backdrop');
       modal.hidden = false;
-      // Forzar reflow para animación
       void modal.offsetWidth;
       modal.classList.add('abierto');
       backdrop.classList.add('abierto');
       backdrop.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
 
-      // Carga subcategorías si hace falta
       cargarSubcategorias();
-
-      // Focus en monto después de un pequeño delay
       setTimeout(() => $('#campo-monto').focus(), 350);
     }
 
@@ -2395,7 +2834,7 @@
       state.formulario = {
         cuenta: 'casa',
         tipo: null,
-        categoria: '',
+        categoria: null,
         subcategoriaId: null,
         subcategoriaNombre: '',
         monto: null,
@@ -2406,6 +2845,7 @@
       $('#campo-fecha').value = fechaHoyISO();
       $$('.bm-form-error').forEach(e => e.classList.remove('visible'));
       $$('.bm-form-input, .bm-form-select').forEach(e => e.classList.remove('error'));
+      $$('#selector-categorias .bm-cat-opcion').forEach(b => b.classList.remove('activa'));
       cerrarAutocomplete();
     }
 
@@ -2421,8 +2861,22 @@
       });
     }
 
+    function actualizarVisibilidadCategoria() {
+      const grupo = $('#grupo-categoria');
+      if (state.formulario.tipo === 'gasto') {
+        grupo.classList.remove('bm-oculto');
+      } else {
+        grupo.classList.add('bm-oculto');
+        // Limpiar categoría si cambió a ingreso
+        state.formulario.categoria = null;
+        state.formulario.subcategoriaId = null;
+        state.formulario.subcategoriaNombre = '';
+        $('#campo-subcategoria').value = '';
+        $$('#selector-categorias .bm-cat-opcion').forEach(b => b.classList.remove('activa'));
+      }
+    }
+
     function inicializarModal() {
-      // Selectores
       $$('#selector-cuenta .bm-selector-opcion').forEach(btn => {
         btn.addEventListener('click', () => {
           state.formulario.cuenta = btn.dataset.cuenta;
@@ -2434,10 +2888,11 @@
         btn.addEventListener('click', () => {
           state.formulario.tipo = btn.dataset.tipo;
           actualizarSelectorTipo();
+          actualizarVisibilidadCategoria();
+          cerrarAutocomplete();
         });
       });
 
-      // Cerrar modal
       $('#modal-cerrar').addEventListener('click', cerrarModal);
       $('#modal-backdrop').addEventListener('click', cerrarModal);
       document.addEventListener('keydown', (e) => {
@@ -2446,7 +2901,6 @@
         }
       });
 
-      // Botones globales
       $('#btn-ingreso-global').addEventListener('click', () => {
         abrirModalRegistro({ tipo: 'ingreso' });
       });
@@ -2454,7 +2908,6 @@
         abrirModalRegistro({ tipo: 'gasto' });
       });
 
-      // Filtros
       ['cuenta', 'tipo', 'categoria', 'periodo'].forEach(k => {
         const el = $('#filtro-' + k);
         el.addEventListener('change', () => {
@@ -2463,24 +2916,13 @@
         });
       });
 
-      // Reintentar
       $('#btn-reintentar-dashboard').addEventListener('click', cargarDashboard);
       $('#btn-reintentar-movimientos').addEventListener('click', cargarMovimientos);
 
-      // Form submit
       $('#form-movimiento').addEventListener('submit', guardarMovimiento);
 
-      // Autocomplete
       inicializarAutocomplete();
 
-      // Campos: sincronizar con state
-      $('#campo-categoria').addEventListener('change', (e) => {
-        state.formulario.categoria = e.target.value;
-        state.formulario.subcategoriaId = null;
-        state.formulario.subcategoriaNombre = '';
-        $('#campo-subcategoria').value = '';
-        cerrarAutocomplete();
-      });
       $('#campo-monto').addEventListener('input', (e) => {
         state.formulario.monto = e.target.value ? Number(e.target.value) : null;
       });
@@ -2496,15 +2938,15 @@
        AUTOCOMPLETE DE SUBCATEGORÍAS
        ============================================================ */
     async function cargarSubcategorias() {
-      if (state.subcategorias.length > 0) return;
       try {
         const { data, error } = await state.supabase
           .from('subcategorias')
-          .select('id, categoria_id, nombre')
+          .select('id, tipo, categoria_id, nombre')
           .eq('usuario_id', state.usuario.id);
         if (error) throw error;
         state.subcategorias = (data || []).map(s => ({
           id: s.id,
+          tipo: s.tipo,
           categoria_id: s.categoria_id,
           nombre: s.nombre,
           nombre_normalizado: normalizar(s.nombre)
@@ -2520,13 +2962,13 @@
       let indiceActivo = -1;
 
       input.addEventListener('focus', () => {
-        if (state.formulario.categoria) mostrarSugerencias(input.value);
+        if (state.formulario.tipo) mostrarSugerencias(input.value);
       });
 
       input.addEventListener('input', () => {
         state.formulario.subcategoriaId = null;
         state.formulario.subcategoriaNombre = input.value;
-        if (state.formulario.categoria) mostrarSugerencias(input.value);
+        if (state.formulario.tipo) mostrarSugerencias(input.value);
         else cerrarAutocomplete();
       });
 
@@ -2553,10 +2995,8 @@
       });
 
       input.addEventListener('blur', () => {
-        // Pequeño delay para permitir clicks en la lista
         setTimeout(() => {
           cerrarAutocomplete();
-          // Si el usuario escribió algo y no seleccionó, se queda como "crear nueva"
           if (input.value.trim()) {
             state.formulario.subcategoriaNombre = input.value.trim();
             state.formulario.subcategoriaId = null;
@@ -2571,16 +3011,26 @@
 
     function mostrarSugerencias(texto) {
       const lista = $('#autocomplete-lista');
-      const cat = state.formulario.categoria;
-      if (!cat) { cerrarAutocomplete(); return; }
+      const tipo = state.formulario.tipo;
+      if (!tipo) { cerrarAutocomplete(); return; }
 
       const textoNorm = normalizar(texto);
-      const subsDeCategoria = state.subcategorias.filter(s => s.categoria_id === cat);
 
-      // Coincidencias
+      // Filtrar según tipo y categoría
+      const subsFiltradas = state.subcategorias.filter(s => {
+        if (s.tipo !== tipo) return false;
+        if (tipo === 'gasto') {
+          // Para gastos, deben coincidir la categoría
+          return s.categoria_id === state.formulario.categoria;
+        } else {
+          // Para ingresos, categoria_id debe ser null
+          return s.categoria_id === null;
+        }
+      });
+
       const coincidencias = textoNorm
-        ? subsDeCategoria.filter(s => s.nombre_normalizado.includes(textoNorm))
-        : subsDeCategoria;
+        ? subsFiltradas.filter(s => s.nombre_normalizado.includes(textoNorm))
+        : subsFiltradas;
 
       lista.innerHTML = '';
 
@@ -2596,9 +3046,8 @@
         lista.appendChild(item);
       });
 
-      // Opción "Crear nueva" si el texto no coincide exactamente
       if (texto.trim()) {
-        const existeExacta = subsDeCategoria.some(s => s.nombre_normalizado === textoNorm);
+        const existeExacta = subsFiltradas.some(s => s.nombre_normalizado === textoNorm);
         if (!existeExacta) {
           const crear = document.createElement('div');
           crear.className = 'bm-autocomplete-item crear';
@@ -2642,9 +3091,8 @@
        ============================================================ */
     async function guardarMovimiento(e) {
       e.preventDefault();
-      if (state.cargando.guardando) return;
+      if (state.cargando.guardando || !state.usuario) return;
 
-      // Validación
       const errores = validarFormulario();
       if (Object.keys(errores).length) {
         Object.keys(errores).forEach(k => {
@@ -2669,22 +3117,20 @@
         const sb = state.supabase;
         const f = state.formulario;
 
-        // 1. Obtener cuenta_id
         const cuenta = state.cuentas.find(c => c.slug === f.cuenta);
         if (!cuenta) throw new Error('Cuenta no encontrada.');
 
-        // 2. Obtener o crear subcategoría
         const subcategoriaId = await obtenerOCrearSubcategoria(
+          f.tipo,
           f.categoria,
           f.subcategoriaNombre,
           f.subcategoriaId
         );
 
-        // 3. Insertar movimiento
         const payload = {
           usuario_id: state.usuario.id,
           cuenta_id: cuenta.id,
-          categoria_id: f.categoria,
+          categoria_id: f.tipo === 'gasto' ? f.categoria : null,
           subcategoria_id: subcategoriaId,
           tipo: f.tipo,
           monto: Number(f.monto),
@@ -2700,11 +3146,9 @@
 
         if (error) throw error;
 
-        // Éxito confirmado por Supabase
         toast('exito', 'Movimiento guardado', `${f.tipo === 'ingreso' ? 'Ingreso' : 'Gasto'} de ${formatearMoneda(f.monto)} registrado.`);
         cerrarModal();
 
-        // Refrescar datos
         await Promise.all([
           cargarDashboard(),
           state.seccionActual === 'movimientos' ? cargarMovimientos() : Promise.resolve()
@@ -2720,7 +3164,7 @@
       }
     }
 
-    async function obtenerOCrearSubcategoria(categoriaId, nombre, existenteId) {
+    async function obtenerOCrearSubcategoria(tipo, categoriaId, nombre, existenteId) {
       if (existenteId) return existenteId;
 
       const nombreNorm = normalizar(nombre);
@@ -2728,53 +3172,68 @@
 
       const sb = state.supabase;
 
-      // Buscar existente (la unicidad en BD también previene duplicados)
-      const { data: existentes, error: errBusq } = await sb
+      // Buscar existente con filtros correctos
+      let query = sb
         .from('subcategorias')
-        .select('id, nombre')
+        .select('id, nombre, categoria_id')
         .eq('usuario_id', state.usuario.id)
-        .eq('categoria_id', categoriaId);
+        .eq('tipo', tipo);
 
+      if (tipo === 'gasto') {
+        query = query.eq('categoria_id', categoriaId);
+      } else {
+        query = query.is('categoria_id', null);
+      }
+
+      const { data: existentes, error: errBusq } = await query;
       if (errBusq) throw errBusq;
 
       const match = (existentes || []).find(s => normalizar(s.nombre) === nombreNorm);
-      if (match) {
-        // Reutilizar
-        return match.id;
-      }
+      if (match) return match.id;
 
       // Crear nueva
+      const payloadSub = {
+        usuario_id: state.usuario.id,
+        tipo: tipo,
+        categoria_id: tipo === 'gasto' ? categoriaId : null,
+        nombre: nombre.trim(),
+        nombre_normalizado: nombreNorm
+      };
+
       const { data: nueva, error: errIns } = await sb
         .from('subcategorias')
-        .insert({
-          usuario_id: state.usuario.id,
-          categoria_id: categoriaId,
-          nombre: nombre.trim(),
-          nombre_normalizado: nombreNorm
-        })
+        .insert(payloadSub)
         .select('id')
         .single();
 
       if (errIns) {
-        // Si falla por unicidad (concurrencia), reintentar lectura
         if (errIns.code === '23505') {
-          const { data: relectura } = await sb
+          // Reintentar lectura por concurrencia
+          let retryQuery = sb
             .from('subcategorias')
             .select('id')
             .eq('usuario_id', state.usuario.id)
-            .eq('categoria_id', categoriaId)
+            .eq('tipo', tipo)
             .eq('nombre_normalizado', nombreNorm)
             .limit(1)
             .maybeSingle();
+
+          if (tipo === 'gasto') {
+            retryQuery = retryQuery.eq('categoria_id', categoriaId);
+          } else {
+            retryQuery = retryQuery.is('categoria_id', null);
+          }
+
+          const { data: relectura } = await retryQuery;
           if (relectura) return relectura.id;
         }
         throw errIns;
       }
 
-      // Actualizar caché local
       state.subcategorias.push({
         id: nueva.id,
-        categoria_id: categoriaId,
+        tipo: tipo,
+        categoria_id: tipo === 'gasto' ? categoriaId : null,
         nombre: nombre.trim(),
         nombre_normalizado: nombreNorm
       });
@@ -2788,7 +3247,7 @@
 
       if (!f.cuenta) errores.cuenta = true;
       if (!f.tipo) errores.tipo = true;
-      if (!f.categoria) errores.categoria = true;
+      if (f.tipo === 'gasto' && !f.categoria) errores.categoria = true;
       if (!f.subcategoriaNombre || !f.subcategoriaNombre.trim()) errores.subcategoria = true;
       if (!f.monto || Number(f.monto) <= 0 || isNaN(Number(f.monto))) errores.monto = true;
       if (!f.fecha) errores.fecha = true;
@@ -2799,41 +3258,45 @@
     /* ============================================================
        ARRANQUE
        ============================================================ */
-    async function arrancar() {
-      inicializarLogo();
-      inicializarNavegacion();
-      inicializarModal();
+    function inicializarLoginUI() {
+      const form = $('#form-login');
+      const togglePass = $('#toggle-password');
+      const passInput = $('#login-password');
 
-      // Hash inicial
-      const hash = window.location.hash.replace('#', '');
-      if (hash === 'movimientos') navegarA('movimientos');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = $('#login-email').value;
+        const password = passInput.value;
+        if (!email || !password) {
+          const err = $('#login-error');
+          err.textContent = 'Por favor completa todos los campos.';
+          err.classList.add('visible');
+          return;
+        }
+        iniciarSesion(email, password);
+      });
 
-      if (!initSupabase()) {
-        // Sin credenciales: mostrar estado de configuración
-        mostrarSkeletonsDashboard();
-        setTimeout(() => {
-          $('#cuentas-grid').innerHTML = `
-            <div class="bm-vacio" style="grid-column: 1 / -1;">
-              <i class="bi bi-key"></i>
-              <h3>Configura Supabase</h3>
-              <p>Define <code>SUPABASE_URL</code> y <code>SUPABASE_ANON_KEY</code> en el script principal para comenzar.</p>
-            </div>
-          `;
-        }, 600);
-        return;
-      }
-
-      try {
-        await asegurarSesion();
-        await cargarDashboard();
-      } catch (err) {
-        console.error('Error en arranque:', err);
-        mostrarErrorDashboard();
-        toast('error', 'No se pudo iniciar', err.message || '');
-      }
+      togglePass.addEventListener('click', () => {
+        const esPass = passInput.type === 'password';
+        passInput.type = esPass ? 'text' : 'password';
+        togglePass.innerHTML = esPass ? '<i class="bi bi-eye-slash"></i>' : '<i class="bi bi-eye"></i>';
+      });
     }
 
-    // Iniciar cuando el DOM esté listo
+    function arrancar() {
+      inicializarLogo();
+      inicializarLoginUI();
+
+      if (!initSupabase()) return;
+
+      inicializarNavegacion();
+      inicializarModal();
+      inicializarAuth();
+
+      const hash = window.location.hash.replace('#', '');
+      if (hash === 'movimientos') state.seccionActual = 'movimientos';
+    }
+
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', arrancar);
     } else {
