@@ -898,6 +898,9 @@
       if (destino) destino.classList.add('activa');
       $$('[data-seccion]').forEach(a => a.classList.toggle('active', a.dataset.seccion === seccion));
 
+      const btnFiltros = $('#btn-toggle-filtros');
+  if (btnFiltros) btnFiltros.classList.toggle('bm-oculto', seccion !== 'movimientos');
+
       if (seccion === 'movimientos') cargarMovimientos();
       if (seccion === 'estado') cargarEstadoCuenta();
       window.scrollTo({ top: 0, behavior: 'smooth' });
