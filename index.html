@@ -154,7 +154,7 @@
 
     /* MOVIMIENTOS */
     .bm-filtros-wrapper { position: relative; margin-bottom: 24px; scroll-margin-top: 90px; }
-    .bm-filtro-flotante-btn { position: fixed; right: 20px; bottom: 110px; width: 56px; height: 56px; background: var(--bm-verde-800); color: var(--bm-crema-100); border: none; border-radius: 50%; box-shadow: var(--bm-sombra-lg); display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; z-index: 1005; transition: all var(--bm-trans); }
+    .bm-filtro-flotante-btn { position: fixed !important; right: 20px !important; bottom: 110px !important; width: 56px; height: 56px; background: var(--bm-verde-800); color: var(--bm-crema-100); border: none; border-radius: 50%; box-shadow: var(--bm-sombra-lg); display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; z-index: 9999 !important; transition: all var(--bm-trans); }
     .bm-filtro-flotante-btn:hover { background: var(--bm-verde-700); transform: scale(1.05); }
     .bm-filtro-flotante-btn.activo { background: var(--bm-gasto); }
     @media (min-width: 768px) { .bm-filtro-flotante-btn { bottom: 40px; } }
