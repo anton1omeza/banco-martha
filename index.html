@@ -1038,10 +1038,16 @@
       grid.appendChild(card);
       requestAnimationFrame(() => setTimeout(() => card.classList.add('visible'), 0));
 
-      card.querySelector('#btn-registrar-desde-tarjeta').addEventListener('click', (e) => {
-        e.stopPropagation();
-        abrirModalRegistro();
-      });
+      // Click en toda la tarjeta → ir a movimientos
+card.addEventListener('click', () => {
+  navegarA('movimientos');
+});
+
+// Click solo en el botón → abrir modal de registro (sin disparar el click de la tarjeta)
+card.querySelector('#btn-registrar-desde-tarjeta').addEventListener('click', (e) => {
+  e.stopPropagation();
+  abrirModalRegistro();
+});
 
       const mes = new Date().toLocaleDateString('es-MX', { month: 'long', year: 'numeric' });
       $('#resumen-periodo').textContent = `Resumen de ${mes}`;
