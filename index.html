@@ -1235,7 +1235,7 @@ card.querySelector('#btn-registrar-desde-tarjeta').addEventListener('click', (e)
        ============================================================ */
     function abrirModalRegistro() {
       state.formulario = {
-        tipo: null, categoria: null, subcategoriaId: null, subcategoriaNombre: '',
+        tipo: opts.tipo || null, categoria: null, subcategoriaId: null, subcategoriaNombre: '',
         monto: null, fecha: fechaHoyISO(), descripcion: ''
       };
       $('#form-movimiento').reset();
@@ -1899,8 +1899,8 @@ card.querySelector('#btn-registrar-desde-tarjeta').addEventListener('click', (e)
       });
       $('#btn-reintentar-movimientos').addEventListener('click', cargarMovimientos);
 
-      $('#btn-ingreso-global').addEventListener('click', () => abrirModalRegistro());
-      $('#btn-gasto-global').addEventListener('click', () => abrirModalRegistro());
+      $('#btn-ingreso-global').addEventListener('click', () => abrirModalRegistro({ tipo: 'ingreso' }));
+  $('#btn-gasto-global').addEventListener('click', () => abrirModalRegistro({ tipo: 'gasto' }));
 
       $$('#selector-tipo .bm-selector-opcion').forEach(btn => {
         btn.addEventListener('click', () => {
