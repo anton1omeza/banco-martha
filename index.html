@@ -1233,7 +1233,7 @@ card.querySelector('#btn-registrar-desde-tarjeta').addEventListener('click', (e)
     /* ============================================================
        MODAL DE REGISTRO
        ============================================================ */
-    function abrirModalRegistro() {
+    function abrirModalRegistro(opts = {}) {
       state.formulario = {
         tipo: opts.tipo || null, categoria: null, subcategoriaId: null, subcategoriaNombre: '',
         monto: null, fecha: fechaHoyISO(), descripcion: ''
